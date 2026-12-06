@@ -1,6 +1,22 @@
-# Commit messages for ios-kit-plugin
+# Contributing to ios-kit-plugin
 
-These conventions apply to commits in the ios-kit-plugin repository.
+These conventions apply to development of this repository. Projects using the plugin follow their own workflow.
+
+## Branches
+
+Use `develop` for ongoing work. Changes can accumulate there across multiple commits while the three plugin manifests keep the current release version. Keep `main` as the default branch because the installation command in the README follows it. Advance `main` when shipping a release.
+
+## Releases
+
+1. On `develop`, review the changes since the previous release tag. Choose the next version and set it in `plugin.json`, `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` together.
+2. Run `python3 -m unittest discover -s tests -v` and verify that the repository marketplace reports the intended version. Include the version change in the commits being released.
+3. Merge the tested `develop` into `main`. Create an annotated tag named `v<version>` on the resulting release commit. Push `main` and that tag together.
+4. Publish a GitHub Release for that tag. Under **Что нового**, describe the changes users will notice since the previous release. Include upgrade instructions when users need to take action.
+5. Verify the remote tag points to the release commit and the release page is public to repository readers. Bring `develop` up to date with `main` and resume work on `develop`.
+
+The tag identifies a specific version for users who pin their installation. The GitHub Release provides the release notes. The README installation continues to follow the latest published state of `main`.
+
+## Commit messages
 
 Write the subject and optional body in English. Use `<type>: <description>` for the subject.
 

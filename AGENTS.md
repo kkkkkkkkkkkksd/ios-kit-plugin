@@ -3,14 +3,14 @@
 This repository owns the shared plugin workflows, rules and package. Read README.md and
 the relevant skill/rule before changes. Keep project-specific facts in project documents.
 
-When drafting or reviewing commits to this repository, follow [COMMITS.md](COMMITS.md).
+For branches, commit messages and releases, follow [CONTRIBUTING.md](CONTRIBUTING.md).
 Projects using the plugin follow their own commit conventions.
 
 ## Validation and local refresh
 
 - Validate documentation links and changed skill metadata. Run the relevant existing
   tests; the full local command is `python3 -m unittest discover -s tests -v`.
-- Keep the three plugin manifests' versions consistent when distributed resources change.
+- Set the same version in all three plugin manifests when preparing a release on `develop`.
   Verify that the Git marketplace entry resolves to the plugin root. Build a ZIP only
   when an archive is requested for manual import or transfer.
 - After authorized plugin edits and validation, run `python3 scripts/install-local.py`
