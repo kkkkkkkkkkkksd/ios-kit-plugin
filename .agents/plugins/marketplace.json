@@ -1,0 +1,20 @@
+{
+  "name": "ios-kit-git",
+  "interface": {
+    "displayName": "iOS Kit"
+  },
+  "plugins": [
+    {
+      "name": "ios-layout-kit",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

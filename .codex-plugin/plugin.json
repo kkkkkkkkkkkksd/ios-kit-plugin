@@ -1,0 +1,11 @@
+{
+  "name": "ios-layout-kit",
+  "version": "0.0.1",
+  "description": "Review iOS branches and build interfaces, create scoped functional, snapshot and performance tests, and update coverage from code diffs using project conventions.",
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "iOS Layout Kit",
+    "shortDescription": "iOS interfaces and Apple-platform testing workflows"
+  }
+}

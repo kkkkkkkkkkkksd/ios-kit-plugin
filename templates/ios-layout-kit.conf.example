@@ -1,0 +1,42 @@
+# Copy to <repo>/.ios-layout-kit.conf and replace every value below.
+# Read by hooks/style-guard.sh on every Swift file it inspects. Plain shell assignments
+# sourced into the hook — no JSON, no expansion tricks, one key per line.
+# Fill it from the survey (PROJECT.FILE_LINE_LIMIT, TOKENS_DIR, GENERATED_DIRS,
+# RAW_COLOR_CTORS), not from this file: every value here is a placeholder.
+
+# File length threshold, taken from PROJECT.FILE_LINE_LIMIT and the convention census.
+LINE_LIMIT=500
+
+# Directories where raw colour and font values are legitimate — the design-token layer,
+# plus any target that deliberately does not link it. Files under these paths are not
+# style-checked at all.
+# WITHOUT THIS KEY THE STYLE CHECKS STAY ADVISORY: unset, the hook only notes raw colours
+# and fonts instead of blocking them, because on a fresh install it would otherwise block
+# the project's own token layer. Set it and they become hard failures everywhere else.
+RAW_STYLE_DIRS="EXAMPLE/TokenLayer EXAMPLE/WidgetTarget/Sources"
+
+# Path *components*, not paths: each entry is matched anywhere in the file path, so
+# Each value matches a WHOLE path component: "Tests" silences a directory named exactly
+# Tests, and a checkout inside a directory called build does not disable the guard.
+# The defaults below cover
+# generated output, tests and build products; add whatever directory this project's
+# dependency mechanism checks sources out into, and every PROJECT.GENERATED_DIRS entry.
+SKIP_PATHS="Generated Tests .build build DerivedData Vendor Externals ThirdParty"
+
+# Raw-colour constructors specific to this project. The hook knows the platform ones;
+# a project wrapper type is invisible to it until listed here. Space-separated literal
+# prefixes, matched outside RAW_STYLE_DIRS.
+RAW_COLOR_CTORS="EXAMPLEColor( EXAMPLERawColor(hex:"
+
+# Individual files exempted from the style checks — debug-only screens, a legacy file
+# being retired. Full repo-relative paths, space-separated. Keep the list short and
+# short-lived: an entry here is a deferred fix, not a decision.
+EXEMPT_FILES="EXAMPLE/Debug/DebugMenuView.swift"
+
+# Check it is picked up: touch a Swift file with a raw colour outside RAW_STYLE_DIRS and
+# confirm the hook reports it as a failure rather than as a note.
+
+# Lines matching any of these patterns are never blocked: a platform or project idiom the
+# guard would otherwise read as a violation (a typed cell-reuse wrapper, a fallback inside
+# the design-system layer). Extended-regex fragments, space separated.
+EXEMPT_LINES="EXAMPLEdequeueTyped EXAMPLEsystemFontFallback"

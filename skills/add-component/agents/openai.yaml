@@ -1,0 +1,3 @@
+interface:
+  display_name: "Add iOS Component"
+  short_description: "Find reuse options and add an iOS view type"
