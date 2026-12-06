@@ -1,10 +1,8 @@
 ---
 name: update-screen
 description: >
-  Modify an existing iOS screen: add or move a block, add a state, add a user action, change
-  copy or styling, adapt it to new data, connect a new transition, or remove the screen.
-  Use when the user says "change this screen", "add a block/state/button here", "fix the layout on",
-  "update the text", "поправь экран", or points at an existing screen folder.
+  Change or remove an existing iOS screen («поправь экран»), including its layout,
+  copy, states, actions, data or navigation.
 ---
 
 Read [runtime.md](../../rules/runtime.md) for resource paths, repository access and verification.

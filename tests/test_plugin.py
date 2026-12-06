@@ -356,6 +356,9 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(len(data["plugins"]), 2)
             source = home / data["plugins"][1]["source"]["path"]
             self.assertTrue((source / ".codex-plugin/plugin.json").exists())
+            for resource in ("skills/improve/SKILL.md", "skills/improve/agents/openai.yaml",
+                             "checklists/improve-plugin.md"):
+                self.assertEqual((source / resource).read_bytes(), (ROOT / resource).read_bytes())
             performance = Path("skills/create-test/references/performance/workflow.md")
             self.assertEqual((source / performance).read_bytes(), (ROOT / performance).read_bytes())
             self.assertTrue(catalog.with_suffix(".json.bak").exists())
@@ -370,6 +373,8 @@ class PackageTests(unittest.TestCase):
                 for resource in ("plugin.json", ".codex-plugin/plugin.json", "rules/runtime.md",
                                  "skills/code-review/SKILL.md", "skills/code-review/agents/openai.yaml",
                                  "agents/ui-layout.md", "hooks/codex-runtime.py",
+                                 "skills/improve/SKILL.md", "skills/improve/agents/openai.yaml",
+                                 "checklists/improve-plugin.md",
                                  "skills/mentor/SKILL.md", "skills/mentor/agents/openai.yaml",
                                  "skills/mentor/references/teaching-methods.md",
                                  "skills/create-test/SKILL.md", "skills/create-test/agents/openai.yaml",

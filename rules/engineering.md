@@ -103,6 +103,34 @@ ownership, cache/error policy and preparation already performed by each caller (
   hand-written plumbing with no remaining consumer; keep shared operations that still
   serve another flow. Generated contracts follow A6, not manual dead-code deletion.
 
+### When a dependency already handles part of the flow
+
+Trace one working consumer and the connected dependency's entry point. Identify which
+conditions the caller supplies and which the dependency checks when the operation takes
+effect. For example, a screen knows whether its data is eligible, while its presenter may
+already handle visibility, measurement or scrolling. Add a caller-side check when it
+expresses a distinct requirement or covers a demonstrated limitation, such as a target
+that the container has yet to materialize.
+
+When the request is to simplify a shared API, compare an ordinary consumer call site
+before and after the change. Verify which arguments, casts or lookups the next
+consumer can omit. A demonstration wrapper is useful when it owns app-specific policy.
+
+If a renderer or coordinator switches on an element ID to recover copy or presentation
+policy already known when building the scenario, pass that value from the declaration.
+An identity lookup is appropriate when it resolves information only available at runtime,
+such as the current bounds of a native control.
+
+### Resuming interrupted work
+
+When progress must survive interruption, specify the event that makes one unit of work
+count: displaying it, confirming it, or completing the whole operation can each be correct.
+Pick a reachable interruption between display and confirmation and state exactly what the
+next entry should show. Trace the write and read to the same owner. A navigation boundary
+can change which screen may resume without changing what the user has completed.
+Before introducing another stored marker, check whether the existing owner supports the
+requested timing, identity and scope. Keep independent domain outcomes separate.
+
 ## Reachability before defensive behavior
 
 Apply E88 when proposing or reviewing recovery paths, duplicate handling, retries,

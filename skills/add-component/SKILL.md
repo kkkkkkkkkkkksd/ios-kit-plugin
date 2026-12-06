@@ -1,11 +1,9 @@
 ---
 name: add-component
 description: >
-  Create a new reusable iOS view and its style tokens for the project's design
-  system, once nothing existing covers the design. Use when the user says "add a component",
-  "make this reusable", "extract this view", "we need a new card/badge/cell", "promote this
-  subview" or "новый компонент". A style-only variant of an existing view stays in the
-  owning create-screen or update-screen workflow.
+  Create a reusable iOS view and its style tokens when existing components cannot
+  cover the design. Use for component extraction («вынеси в компонент»).
+  A style-only variant stays in the owning screen workflow.
 ---
 
 Read [runtime.md](../../rules/runtime.md) for resource paths, repository access and verification.

@@ -33,6 +33,10 @@ defines; the items below are the extra ones an edit to an existing screen needs.
 - [ ] Nothing new landed in `PROJECT.LEGACY_DIRS`, and a file that grew past
       `PROJECT.FILE_LINE_LIMIT` had a subview extracted instead of the limit ignored.
 
+- [ ] For changed resume behavior, interrupt at the boundary that distinguishes the
+      old and new requirements. Verify the next eligible entry against the
+      [progress contract](../rules/engineering.md#resuming-interrupted-work).
+
 ## C. Transition and gates
 
 - [ ] If a transition was added: every `PROJECT.NAV_WIRING` point landed plus the case that

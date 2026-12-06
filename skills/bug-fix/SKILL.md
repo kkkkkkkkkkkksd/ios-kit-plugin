@@ -1,11 +1,9 @@
 ---
 name: bug-fix
 description: >
-  Diagnose and fix a defect: wrong behaviour, a crash, a state that does not clear, a
-  regression, something that worked before. Use when the user reports a symptom rather than
-  asking for a change — "it does not work", "it crashes", "the empty state stays", "after X
-  it breaks", "не работает", "падает", "починить баг", or pastes a QA ticket or a crash
-  report. Not for adding or changing a feature: that is create-screen or update-screen.
+  Diagnose and fix an iOS defect reported through symptoms, a regression or a
+  crash report («падает после входа», «состояние не сбрасывается»). Use when
+  existing behavior differs from the expected result.
 ---
 
 Read [runtime.md](../../rules/runtime.md) for resource paths, repository access and verification.
@@ -43,9 +41,9 @@ Read the whole path from the entry point to the observable effect — what chang
 writes it, in what order — before editing anything. Then **name the cause in one sentence,
 with `file:line`**, in the report.
 
-Treating the symptom is banned (E39): no added delay, no retry loop, no forced redraw, no
-extra reset that happens to hide it. If a value arrives late, the data flow is wrong; if a
-state persists, something does not clear it; find that.
+Use [E39](../../rules/anti-patterns.md) when a delay, retry or redraw appears to cure the
+symptom. Identify the event that actually establishes readiness. If a delay is part of the
+requested experience, exercise the path where the user leaves during that wait.
 
 Where the cause is a missing case rather than a wrong line, say which case: an unhandled
 state, an unconsidered order of events, a boundary the code never met.

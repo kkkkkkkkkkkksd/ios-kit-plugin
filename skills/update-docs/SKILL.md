@@ -1,12 +1,9 @@
 ---
 name: update-docs
 description: >
-  Detect and fix drift between the project's fact documents and its code — stale paths, type
-  names that no longer exist, dead commands, counts that moved, patterns the code uses
-  everywhere and no document mentions. Use when the user says "update the agent
-  documentation", "the docs disagree with the code", "check whether docs are still accurate",
-  "refresh project bindings", after a rename or a tooling change, or "обнови документацию для
-  агентов", "доки разошлись с кодом".
+  Check existing agent documentation against repository code and correct drift
+  after renames, tooling changes or changes in project conventions
+  («сверь документацию для агентов с кодом»).
 ---
 
 Read [runtime.md](../../rules/runtime.md) for resource paths, repository access and verification.

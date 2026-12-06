@@ -1,12 +1,9 @@
 ---
 name: create-docs
 description: >
-  Survey this repository and create the project-fact documents the layout and testing skills read — the
-  canonical grouped AI entries, project bindings, required TESTING.md, hook config and
-  agent entry point; consolidate confirmed redundant facts-only skill wrappers. Use when the layout/testing skills have nothing to read
-  or the user says "create documentation for agents", "set up the docs set", "there are no AI project docs", "onboard the kit",
-  "adopt ios-layout-kit", "bootstrap project bindings", "подготовь проект к скилам вёрстки",
-  "создай набор документов для агентов".
+  Set up agent documentation for an iOS repository («подготовь проект к работе с навыками»).
+  Survey the code to create project bindings, testing guidance, hook configuration and
+  the agent entry point. Use update-docs to refresh an existing set.
 ---
 
 Read [runtime.md](../../rules/runtime.md) for resource paths, repository access and verification.

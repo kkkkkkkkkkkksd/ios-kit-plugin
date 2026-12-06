@@ -1,11 +1,8 @@
 ---
 name: create-screen
 description: >
-  Build a new iOS screen module — view, state, decision and hosting parts in whatever shape
-  this project uses — from a design, screenshot, design-tool frame or MCP node, or a ticket,
-  then wire it into navigation and dependency injection. Use when the user says "make a
-  screen", "new screen", "build this design", "scaffold a module", "from screen A open
-  screen B", "свёрстай экран", or pastes a design link or a UI screenshot.
+  Build a new iOS screen from a design or requirements («сверстай новый экран»)
+  and wire it into the project's navigation and dependency injection.
 ---
 
 Read [runtime.md](../../rules/runtime.md) for resource paths, repository access and verification.

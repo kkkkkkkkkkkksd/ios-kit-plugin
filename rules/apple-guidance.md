@@ -18,6 +18,10 @@ If the source cannot be retrieved, report the uncertainty rather than claiming v
 | SwiftUI model ownership | Follow the project's supported observation model; an owned reference must have a stable lifecycle, and view reconstruction must not silently recreate it or change its initialization assumptions | [Managing model data](https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app), [StateObject](https://developer.apple.com/documentation/swiftui/stateobject) |
 | View-associated async work | Verify cancellation/lifetime and changing request inputs; view-bound task APIs do not by themselves protect all service requests from stale results | [View.task(id:priority:_:)](https://developer.apple.com/documentation/swiftui/view/task(id:priority:_:)) |
 
+When forwarding SwiftUI environment values into a separate host, check which keys the
+target SDK lets the caller set. For a read-only system value, verify that the host
+inherits the expected value or pass the input directly to the view that needs it.
+
 Treat existing project architecture and UI SDK as implementation mechanisms for these user
 outcomes. If a supplied design removes accessible activation, hides essential state or clips
 large text, state the conflict and make the smallest accessible adaptation within the task;

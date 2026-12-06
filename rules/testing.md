@@ -98,6 +98,9 @@ Use this targeted preflight instead of the layout preflight for test-only work:
    `SNAPSHOT_ENVIRONMENT` and `SNAPSHOT_BASELINES`; for performance,
    `PERFORMANCE_ENVIRONMENT` and `PERFORMANCE_BASELINES`. Read the real production declarations
    behind the subject and substitution points. Do not infer an API from its name.
+   When the developer names a reference implementation, trace one actual test from its
+   test method through the shared helper to the assertion. Reuse the applicable parts;
+   if a different host or test level needs an adapter, identify that specific boundary.
 4. Derive missing facts from the current repository and cite the evidence. Missing documents
    do not block work. Apply the once-per-task documentation offer in
    [preflight.md](preflight.md#on-a-gap), without requiring UI bindings or hook configuration.
@@ -246,6 +249,12 @@ recording run is not a passing comparison/test run. Retain useful diagnostics on
 distinguish build/setup failure from a failed behavioral assertion. For a regression, show
 the test detects the old defect when practical without damaging unrelated work; otherwise
 state the discriminating assertion and the limit of the evidence.
+
+A UI journey that reaches the next screen establishes navigation. If the reported
+defect is visual, observe the property that distinguishes the old and expected
+result: neighboring controls for a highlight's bounds, or frames *during* a motion
+defect. A final screenshot can verify the resting state only. For a failed UI test,
+identify the last successful setup action and the first failed action or assertion.
 
 Review [testing-core.md](../checklists/testing-core.md) plus the selected family's checklist.
 Resolve violations introduced by the implementation. Test-only work uses this review, not

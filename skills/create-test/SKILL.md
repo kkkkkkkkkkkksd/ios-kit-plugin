@@ -1,11 +1,9 @@
 ---
 name: create-test
 description: >
-  Create tests for a feature or behavior using the project's existing unit, UI,
-  snapshot and performance patterns. Use for "write tests", "cover this feature", "only snapshot tests",
-  "напиши тесты", "только снепшот", performance benchmarks and "замеры производительности".
-  Also use for explicitly requested revisions of selected benchmarks. Respect requested families
-  and scope. Adapting existing coverage to a code diff belongs to update-test.
+  Create tests for a feature, including unit, UI, snapshot and performance tests
+  («только снепшоты», «замерь производительность»). Also handles explicit revisions
+  of selected benchmarks. Use update-test to adapt existing coverage to a diff.
 ---
 
 # Create Test

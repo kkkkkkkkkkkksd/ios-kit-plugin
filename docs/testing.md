@@ -35,10 +35,6 @@ update-test: обнови существующие тесты по текуще�
 update-test: проверь и обнови покрытие изменений в указанном коммите.
 ```
 
-В Codex вызовы — `$create-test` и `$update-test`, в Claude — `/create-test` и `/update-test`.
-
-У каждого вида тестов есть своя инструкция и чек-лист.
-
 | Вид | Что проверяет | Процесс и чек-лист |
 |---|---|---|
 | Unit / focused integration | Решения, преобразования, состояние, ошибки и эффекты у реального владельца | [unit.md](../skills/create-test/references/unit.md), [чек-лист](../checklists/create-unit-test.md) |

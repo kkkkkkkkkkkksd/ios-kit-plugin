@@ -240,7 +240,9 @@ Format: **Do not X** -> do this instead -> why, only where the mechanism is not 
 ## E. Craft
 
 - **E39** `[invariant]` **Do not add a workaround for a symptom.** If a value arrives late, fix
-  the data flow: no delay, no deferred dispatch, no retry loop, no forced redraw.
+  the producer/consumer ordering. A product-requested presentation delay has its own purpose.
+  At delivery, recheck any eligibility that can change during the wait. Elapsed time alone
+  cannot establish that the screen is active or its content ready.
 - **E40** `[invariant]` **Do not use force unwrap, force try, or force cast in new code.** ->
   Bind, or throw. The one exception is a platform idiom this kit's own style check also recognises
   — a cast to a generic type parameter, the reuse of a list cell — named at the site; "the
