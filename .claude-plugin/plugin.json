@@ -1,7 +1,7 @@
 {
   "name": "ios-layout-kit",
   "displayName": "iOS Layout Kit",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Review iOS branches and build interfaces, create scoped functional, snapshot and performance tests, and update coverage from code diffs using project conventions.",
   "hooks": "./hooks/hooks.json"
 }
