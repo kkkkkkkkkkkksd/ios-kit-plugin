@@ -39,18 +39,10 @@ fi
 
 root="${CLAUDE_PLUGIN_ROOT:-.}"
 cat >&2 <<MSG
-Swift files were changed in this session but no checklist report was given.
-Select applicable sections for the task and report what you
-verified (not just "checked"), with unrun applicable gates and their reasons.
-Group unrelated sections as outside scope; keep a small change's report concise:
-
-  $root/checklists/layout-core.md   (scope guide and applicable sections)
-  + create-screen.md | update-screen.md | add-component.md | bug-fix.md as applicable
-  or $root/checklists/testing-core.md + create-unit-test.md | create-ui-test.md |
-  create-snapshot-test.md for selected families; add update-test.md for diff adaptation
-
-Run code-review for production changes. Finish with Layout checklist: verified/incomplete for UI,
-Code review: verified/incomplete for a non-UI fix, or
-Test checklist: verified/incomplete for tests; mixed tasks keep both reports.
+Swift files changed. Include evidence and unrun checks in the report.
+For production use $root/skills/task/references/review.md and report
+Layout checklist: verified/incomplete for UI or Code review: verified/incomplete for non-UI.
+For tests use $root/skills/test/SKILL.md and report Test checklist: verified/incomplete.
+Mixed work includes both reports.
 MSG
 exit 2

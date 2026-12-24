@@ -8,7 +8,7 @@ and findings with file/line and section T rule ID. Status criteria live in
 ## Contract and discovery
 
 - [ ] Creation/update mode and requested behavior/families/exclusions are explicit and
-      preserved across nested workflows. Extra coverage is only suggested; `update-test`
+      preserved across nested workflows. Extra coverage is only suggested; adaptation
       creates nothing for no-tests and asks about uncovered diff contracts (T18).
 - [ ] The real production owner, boundary and observable contract are named. Expected
       values have an independent basis; the test can distinguish the relevant defect (T1, T2).

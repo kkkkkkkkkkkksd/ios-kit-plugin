@@ -479,8 +479,8 @@ view styling rules do not prescribe the shape of fixtures, doubles or assertion 
   retains them; deletion is neither a fix for a failed test nor proof of verification.
 - **T18** `[invariant]` **Do not expand a test request's families or turn update into
   unapproved creation.** -> Carry the user's allowlist and exclusions through nested
-  workflows. With no tests, `update-test` is a no-op; with uncovered diff behavior, ask
-  whether to invoke `create-test` unless that creation is already authorized. A new case
+  workflows. With no tests, adaptation is a no-op; with uncovered diff behavior, ask
+  whether to add coverage unless that creation is already authorized. A new case
   or parameter inside an existing file still creates coverage. Suggest additional
   families separately; silence, a CI gate or a nearby suite does not approve them.
 

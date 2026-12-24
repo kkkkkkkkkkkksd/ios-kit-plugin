@@ -51,7 +51,7 @@ do not list every unaffected item or repeat a check already supported by current
       declaration, reuse decision and supporting `file:line`.
       **Every near candidate that was rejected is listed with the `file:line` in its own
       declaration that rules it out** — a description is not grounds for rejection (C77).
-      Whatever the search left unmatched went through the `add-component` gate. Data a second
+      Whatever the search left unmatched went through the component selection gate. Data a second
       screen needs or that must survive a transition comes through `PROJECT.CACHE_LAYER`,
       `held / absent`, not re-fetched per screen and with no local flag or keyed store (E66).
 

@@ -17,7 +17,7 @@ without access to it. Missing access requires source or a local Codex/Work proje
 
 ## Project instructions and configuration
 
-For a task in [mentor mode](../skills/mentor/SKILL.md), follow its coaching contract:
+For a task in [mentor mode](../skills/task/references/mentoring.md), follow its coaching contract:
 inspection and learner guidance by default, with implementation only when explicitly
 requested. References to execution skills do not authorize their write steps. Do not
 automatically bootstrap documents or configurations as part of a lesson. A requested
@@ -25,9 +25,10 @@ source review still uses applicable kit criteria and honest verification reporti
 
 Use root AGENTS.md as shared routing; a needed CLAUDE.md is a thin client adapter with
 its native `@AGENTS.md` import, not a prose-only redirect.
-Use the project-specific skill for the scope it owns. If older project instructions refer
-to the retired `ui-layout` skill, follow the applicable screen, component or bug-fix skill
-for implementation and [code-review](../skills/code-review/SKILL.md) for layout review.
+Use the project-specific skill for the scope it owns. For older references to kit skills, preserve the
+requested intent using [task](../skills/task/SKILL.md) for implementation, coaching
+and reviews, [docs](../skills/docs/SKILL.md) for project guidance and
+[test](../skills/test/SKILL.md) for tests.
 New project facts belong in the agent-documentation root, not client settings/skills folders.
 See [project-documentation.md](project-documentation.md) for root selection, canonical
 basenames and authorized consolidation. Preserve existing manual instructions and
@@ -37,8 +38,7 @@ Inspect existing instruction and skill holders before creating new documents.
 
 Before implementation or review, read the editable local instructions document mapped as
 `PROJECT.DOC_MAP.project-notes`, if present, and apply its relevant entries. This also covers
-direct skill invocation. Its creation and manual-content preservation are specified in
-[create-docs](../skills/create-docs/SKILL.md) and [update-docs](../skills/update-docs/SKILL.md).
+direct skill invocation. Follow [docs](../skills/docs/SKILL.md) for setup and preservation of team notes.
 
 For changed UI, read the relevant [Apple guidance](apple-guidance.md) and the project's
 adopted design-system/component policies through `PROJECT.DOC_MAP`. Verify applicable
@@ -61,8 +61,7 @@ including actual execution, reporting and removal of task-owned temporary artifa
 before committing or opening/updating an MR. Missing documentation calls for deriving the
 facts, not skipping verification or deleting existing tests.
 
-For test creation/adaptation, use [create-test](../skills/create-test/SKILL.md) or
-[update-test](../skills/update-test/SKILL.md). Read [testing.md](testing.md) and the relevant
+For test creation/adaptation use [test](../skills/test/SKILL.md). Read [testing.md](testing.md) and the relevant
 checklists. Actual test changes finish with `Test checklist: verified` or `incomplete`
 under that workflow's evidence criteria; a read-only no-op reports its scope/skip reason
 without claiming a passing test run. Test-only work does not require the screen checklist. A mixed task
@@ -77,8 +76,8 @@ Ordinary Chat and cloud orchestration do not run these local command hooks. A lo
 does not imply local orchestration. Treat hooks as active only after checking their status
 and confirming a callback; missing/untrusted/disabled hooks require the manual workflow.
 
-For every production UI source-writing task, run [code-review](../skills/code-review/SKILL.md) before
-finishing. The bug-fix workflow also runs this review for non-UI production fixes. In the same conversation it is a review pass; resolve
+For production changes use [task review](../skills/task/references/review.md) before
+finishing. In the same conversation it is a review pass; resolve
 violations introduced by your authorized implementation and rerun affected checks. Standalone review covers branches, commits and pending diffs, with edits only when requested. Hooks supplement this pass, never replace it.
 Use the kit's own rules and checklists in every review, and the project's gates when available.
 Select applicable checks by the scope guide in [layout-core.md](../checklists/layout-core.md).
@@ -109,7 +108,7 @@ event sequence at the actual owner/flow, or report `Layout checklist: incomplete
 the missing evidence. Do not combine `verified` with a disclaimer that the critical behavior
 was never exercised. This does not require unrelated UI tests for a routine edit. Follow with
 evidence for selected sections and applicable gate outcomes. Group unrelated sections as
-outside scope, without claiming they passed. For a non-UI production fix use `Code review: verified` or `Code review: incomplete`.
+outside scope, without claiming they passed. For a non-UI production change use `Code review: verified` or `Code review: incomplete`.
 These headings satisfy the reminder hook, which
 checks reporting, not correctness. Keep the heading in English for the hook; the evidence
 and the rest of the answer may use the user's language.

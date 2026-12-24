@@ -11,7 +11,7 @@ checklists. A no-tests/no-change outcome is a no-op, not passing execution.
       similarly named file is not assumed to cover a new branch/state/journey.
 - [ ] Existing covered behavior was updated against intended requirements, with
       meaningful assertions preserved; unexpected production regressions were reported.
-- [ ] Missing coverage prompted one scoped question about `create-test` unless already
+- [ ] Missing coverage prompted one scoped question about new coverage unless already
       authorized. No new case/parameter/reference filled the gap before consent; a
       decline/pending answer is preserved across nested workflows.
 - [ ] Snapshot updates have visual evidence and a record-off comparison; failures were

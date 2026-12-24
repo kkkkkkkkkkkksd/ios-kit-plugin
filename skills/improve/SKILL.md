@@ -13,6 +13,8 @@ material is the current conversation and the code it refers to. The write destin
 is the plugin's **source checkout**. Resolve it from the request or repository evidence
 and read its contributor instructions. Treat the installed copy as a way to locate and
 read the workflow. Keep consumer repositories read-only during this retrospective.
+For an explanation or assessment alone, report lessons without editing the plugin.
+Keep project-specific conventions in the project and suggest `docs` for those changes.
 
 ## Reconstruct the iterations
 
@@ -47,7 +49,7 @@ read the workflow. Keep consumer repositories read-only during this retrospectiv
 For each correction, identify the decision a different developer could make differently
 next time. Check whether the original requirement changed. Try the candidate on a
 second, different feature and give a case where it should *not* apply. Look for an
-existing owner in the [engineering rules](../../rules/engineering.md), [anti-pattern catalog](../../rules/anti-patterns.md), task checklists and the skill that made the decision (for example [update-screen](../update-screen/SKILL.md) or [bug-fix](../bug-fix/SKILL.md)). Inspect
+existing owner in the [engineering rules](../../rules/engineering.md), [anti-pattern catalog](../../rules/anti-patterns.md), task checklists and the skill that made the decision (for example [screen changes](../task/references/changes.md) or [debugging](../task/references/debugging.md)). Inspect
 both the text and the route by which the relevant skill loads it. Attribute actual skill
 execution only to observed invocations or resource reads. A correct rule can be present
 yet unused, or simply inapplicable.

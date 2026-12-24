@@ -1,10 +1,10 @@
 # Preflight: check the project's fact set, then work either way
 
-Every layout skill runs this before step 1. A few reads, and it decides whether the task reads
-its facts or derives them.
+Check only the roles needed for the task. Reuse valid results across its stages.
+Skip UI bindings and style configuration for work outside their scope.
 
 For test-only work, use the targeted preflight in [testing.md](testing.md). It retains
-the gap/offer policy below but does not require screen shapes, navigation, DI or style-hook
+the gap policy below but does not require screen shapes, navigation, DI or style-hook
 configuration. Missing testing keys in older bindings are derived from the current code.
 
 ## Check
@@ -24,18 +24,9 @@ configuration. Missing testing keys in older bindings are derived from the curre
 
 ## On a gap
 
-Offer `create-docs` — or `update-docs`, where documents exist but contradict the code — naming the
-missing roles and keys in one line with three parts: what is missing, what it costs now, what it
-costs to leave it. No second sentence, no persuasion. Then continue whatever the answer: derive
-each missing fact from code by the procedure in `conventions.md` and record in the summary which
-facts you derived and how. A missing document never blocks a task.
-
-Offer once per user task, before work, when a relevant gap is first found. Remember an
-explicit decline throughout that task, including nested skills, review, retries and
-continuations; continue deriving facts from code without offering again. A new independent
-task may merit a fresh offer. Do not persist this as a repository-wide preference or create
-tracking files. This suppresses optional documentation offers, not a genuinely blocking
-question under the hard floor below.
+Derive missing facts from the checkout using [conventions](conventions.md). Mention
+material gaps, evidence and the option to run `docs` once in the report. Continue without
+a documentation prompt. Preserve prior decisions across implementation and review.
 
 ## The hard floor
 
@@ -44,6 +35,6 @@ Two facts cannot be replaced by a guess: which shapes a screen module may take
 (`PROJECT.NAV_WIRING`, `PROJECT.SCREEN_FACTORY`). Guessing the first yields a file set the
 project's dead-code gate rejects; guessing the second yields code nothing reaches. Where the code
 does not settle them either — no comparable sibling, or two mechanisms in comparable use — say so
-plainly, propose `create-docs` first, and ask the one question that unblocks you instead of
+plainly and ask the one question that unblocks you instead of
 starting the module. `n/a` is not an answer for anything on this floor; the full list of keys it
 may not answer is in [PROJECT.template.md](../templates/PROJECT.template.md).

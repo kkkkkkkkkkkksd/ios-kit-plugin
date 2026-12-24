@@ -69,7 +69,7 @@ existing layout). If there is no useful material, mark this optional role n/a wi
 
 The installed kit owns shared workflows, checklists and rule numbers. Project documents own
 targets, commands, fixtures, APIs, examples and adopted local policies. Route test creation
-and adaptation to installed create-test/update-test, with project facts in TESTING.md.
+and adaptation to the installed `test` workflow, with project facts in TESTING.md.
 Do not create a project-local wrapper or copy of an installed skill just to repeat it.
 
 Inspect existing local skills by their actual responsibility. Retain genuinely distinct

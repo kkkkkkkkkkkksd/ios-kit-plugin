@@ -27,7 +27,7 @@ documents: link to them here and explain when to use them.
 
 ## How AI maintains this file
 
-Preserve manual entries on repeated `create-docs` and `update-docs` runs. Do not remove an
+Preserve manual entries on repeated `docs` runs. Do not remove an
 instruction merely because legacy code differs, or promote it into shared plugin rules.
 Verify links, declarations and applicability to the current target. If an API changes or a
 conflict appears, report it separately; changing the team's intended policy requires an

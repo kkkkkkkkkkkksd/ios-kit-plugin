@@ -1,3 +1,0 @@
-interface:
-  display_name: "Update Tests"
-  short_description: "Adapt existing test coverage to the current code diff"

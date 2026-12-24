@@ -139,14 +139,10 @@ def run_hook(payload):
         # Resuming/compacting must not discard an outstanding checklist reminder.
         state["files"] = snapshot(project, versioned)
         save(path, state)
-        emit(event, "iOS Layout Kit local hooks are running. For production UI changes, use "
-             "create-screen, update-screen, add-component or bug-fix as appropriate. Finish with "
-             "code-review. Report Layout checklist: verified or incomplete. "
-             "For test work, follow create-test or update-test with the user's family scope; "
-             "report Test checklist: verified or incomplete for actual review/execution. "
-             "No-tests update is a no-op; missing diff coverage needs a creation question. "
-             "Mixed tasks keep both reports. Include evidence and unrun applicable gates; "
-             "hooks do not verify test quality or baseline review.")
+        emit(event, "iOS Layout Kit local hooks are running. Use $task for production work "
+             "and final review, $test for tests, $docs for project guidance and $improve "
+             "for plugin feedback. Report Layout checklist (UI), Code review (non-UI) or "
+             "Test checklist with verified/incomplete, evidence and unrun checks.")
         return
 
     if event == "PostToolUse":
@@ -178,12 +174,10 @@ def run_hook(payload):
             save(path, state)
             emit(event)  # At most one continuation; never trap the conversation in a loop.
         else:
-            emit(event, block="Swift source changed in this turn. Use code-review and the "
-                 "layout checklists for production UI, or testing-core and the relevant "
-                 "test-family checklist for test work. Report Layout checklist: verified or "
-                 "incomplete, Code review: verified/incomplete for non-UI fixes, or the Test checklist status; "
-                 "mixed tasks keep both. Include evidence and unrun applicable gates. "
-                 "A skipped check must not be reported as passed.")
+            emit(event, block="Swift source changed. Use $task for production review "
+                 "and $test for test changes. Report Layout checklist: verified/incomplete for UI, "
+                 "Code review: verified/incomplete for non-UI or Test checklist: verified/incomplete "
+                 "for tests. Include both for mixed work, with evidence and unrun checks.")
         return
     emit(event)
 
@@ -220,7 +214,7 @@ def main():
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print("ios-layout-kit hook failed: " + str(error) +
-              "; run code-review manually.", file=sys.stderr)
+              "; run task review manually.", file=sys.stderr)
         return 1
 
 

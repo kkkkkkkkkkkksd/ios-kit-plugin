@@ -3,9 +3,9 @@
 Every target, path, type name, command, threshold and count that the rules, checklists and skills
 cite as `PROJECT.<KEY>` is indexed here, with detailed facts owned by the mapped role entries.
 Porting the kit means surveying this repository and filling its project documents; shared
-plugin rules are not copied into the project. It is filled by the `create-docs` skill, surveying and counting
+plugin rules are not copied into the project. It is filled by the `docs` skill, surveying and counting
 **this** repository: a value is read out of this code now, never recalled from how another project
-did it. `update-docs` re-runs the survey once the code has moved on and this file has drifted.
+did it. `docs` re-runs the survey once the code has moved on and this file has drifted.
 
 ## How to fill it
 

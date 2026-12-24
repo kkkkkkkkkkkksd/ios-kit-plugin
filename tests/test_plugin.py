@@ -10,6 +10,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
+PUBLIC = {"docs", "test", "task", "improve"}
 RUNTIME = ROOT / "hooks/codex-runtime.py"
 
 
@@ -53,6 +54,10 @@ class HookTests(unittest.TestCase):
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(source)
         return file
+
+    def test_session_routes_to_current_skills(self):
+        message = self.hook("SessionStart")["hookSpecificOutput"]["additionalContext"]
+        self.assertEqual(set(re.findall(r"\$([a-z-]+)", message)), PUBLIC)
 
     def test_patch_multiple_files_and_spaces(self):
         self.change("My Screen.swift")
@@ -173,7 +178,7 @@ class HookTests(unittest.TestCase):
     def test_non_ui_fix_can_report_code_review(self):
         self.change("Sources/Service.swift", source="struct Service {}\n")
         self.hook("PostToolUse", tool_name="Bash", tool_input={})
-        self.assertIn("code-review", self.hook("Stop", last_assistant_message="Done")["reason"])
+        self.assertIn("Code review:", self.hook("Stop", last_assistant_message="Done")["reason"])
         self.assertEqual(self.hook("Stop", last_assistant_message="Code review: verified"), {})
 
     def test_test_report_satisfies_current_turn_reminder(self):
@@ -307,6 +312,30 @@ class HookTests(unittest.TestCase):
 
 
 class PackageTests(unittest.TestCase):
+    def test_public_skills_and_reachable_references(self):
+        skills = ROOT / "skills"
+        entries = {skills / name / "SKILL.md" for name in PUBLIC}
+        self.assertEqual(set(skills.rglob("SKILL.md")), entries)
+        for entry in entries:
+            metadata = entry.read_text().split("---", 2)[1]
+            self.assertIn(f"name: {entry.parent.name}\n", metadata)
+            self.assertTrue(metadata.partition("description:")[2].strip(" >\n"))
+            self.assertTrue((entry.parent / "agents/openai.yaml").is_file())
+            pending, visited = [entry], set()
+            while pending:
+                current = pending.pop()
+                if current in visited:
+                    continue
+                visited.add(current)
+                for link in re.findall(r"\]\(([^)#]+)", current.read_text()):
+                    if "://" in link:
+                        continue
+                    target = (current.parent / link).resolve()
+                    if entry.parent in target.parents and target.suffix == ".md":
+                        pending.append(target)
+            self.assertFalse(set(entry.parent.rglob("*.md")) - visited)
+
+
     def test_git_marketplace_resolves_plugin_manifest(self):
         catalog = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
         self.assertEqual(catalog["name"], "ios-kit-git")
@@ -359,7 +388,7 @@ class PackageTests(unittest.TestCase):
             for resource in ("skills/improve/SKILL.md", "skills/improve/agents/openai.yaml",
                              "checklists/improve-plugin.md"):
                 self.assertEqual((source / resource).read_bytes(), (ROOT / resource).read_bytes())
-            performance = Path("skills/create-test/references/performance/workflow.md")
+            performance = Path("skills/test/references/performance/workflow.md")
             self.assertEqual((source / performance).read_bytes(), (ROOT / performance).read_bytes())
             self.assertTrue(catalog.with_suffix(".json.bak").exists())
 
@@ -371,31 +400,19 @@ class PackageTests(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 names = set(archive.namelist())
                 for resource in ("plugin.json", ".codex-plugin/plugin.json", "rules/runtime.md",
-                                 "skills/code-review/SKILL.md", "skills/code-review/agents/openai.yaml",
                                  "agents/ui-layout.md", "hooks/codex-runtime.py",
-                                 "skills/improve/SKILL.md", "skills/improve/agents/openai.yaml",
-                                 "checklists/improve-plugin.md",
-                                 "skills/mentor/SKILL.md", "skills/mentor/agents/openai.yaml",
-                                 "skills/mentor/references/teaching-methods.md",
-                                 "skills/create-test/SKILL.md", "skills/create-test/agents/openai.yaml",
-                                 "skills/create-test/references/performance/workflow.md",
-                                 "skills/create-test/references/performance/measurement.md",
-                                 "skills/create-test/references/performance/evidence.md",
-                                 "skills/create-test/references/performance/resources.md",
-                                 "checklists/create-performance-test.md",
-                                 "skills/update-test/SKILL.md", "skills/update-test/agents/openai.yaml",
-                                 "skills/create-test/references/unit.md", "skills/create-test/references/ui.md",
-                                 "skills/create-test/references/snapshot.md", "checklists/update-test.md",
+                                 "checklists/improve-plugin.md", "checklists/create-performance-test.md",
+                                 "checklists/update-test.md",
                                  "rules/testing.md", "rules/testing-examples.md", "docs/development.md",
                                  "templates/TESTING.template.md", "rules/project-documentation.md",
                                  "scripts/validate-project-docs.py",
                                  "checklists/testing-core.md", "checklists/create-unit-test.md",
                                  "checklists/create-ui-test.md", "checklists/create-snapshot-test.md"):
                     self.assertIn("ios-layout-kit/" + resource, names)
-                for family in ("unit", "ui", "snapshot"):
-                    self.assertNotIn(f"ios-layout-kit/skills/create-{family}-test/SKILL.md", names)
-                self.assertFalse(any(name.startswith("ios-layout-kit/skills/ui-layout/") for name in names))
-                self.assertFalse(any(name.startswith("ios-layout-kit/skills/create-performance-test/") for name in names))
+                resources = {"ios-layout-kit/" + str(file.relative_to(ROOT))
+                             for file in (ROOT / "skills").rglob("*")
+                             if file.suffix in {".md", ".yaml", ".py"}}
+                self.assertTrue(resources <= names, resources - names)
                 self.assertTrue(archive.getinfo("ios-layout-kit/hooks/style-guard.sh").external_attr >> 16 & 0o111)
                 self.assertFalse(any("__pycache__" in name or "/tests/" in name for name in names))
                 for name in names:
@@ -423,9 +440,50 @@ class PackageTests(unittest.TestCase):
                     self.assertFalse((old / "SKILL.md").exists())
                     self.assertFalse((old / "agents/openai.yaml").exists())
                     self.assertEqual((old / "notes.md").read_text(), "Keep")
-            self.assertIn("name: code-review", (skills / "code-review/SKILL.md").read_text())
-            for workflow in ("create-screen", "update-screen", "add-component", "bug-fix"):
-                self.assertIn("../code-review/SKILL.md", (skills / workflow / "SKILL.md").read_text())
+            self.assertTrue((skills / "task/references/review.md").is_file())
+
+    def test_upgrade_from_003_retires_only_distributed_files(self):
+        installer = module("installer_004", ROOT / "scripts/install-local.py")
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            skills = home / ".codex/plugins/ios-layout-kit/skills"
+            previous = ("create-docs", "update-docs", "create-screen", "update-screen",
+                        "bug-fix", "add-component", "mentor", "code-review", "create-test", "update-test")
+            for name in previous:
+                old = skills / name
+                (old / "agents").mkdir(parents=True)
+                (old / "SKILL.md").write_text("Old skill")
+                (old / "agents/openai.yaml").write_text("interface: {}")
+                (old / "notes.md").write_text("Keep")
+            retired = ["create-screen/intake.md", "mentor/references/teaching-methods.md",
+                       "create-test/references/unit.md", "create-test/references/performance/workflow.md"]
+            note = skills / "create-test/references/performance/local.md"
+            for file in [*(skills / path for path in retired), note]:
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text("Original")
+            installer.install(home)
+            installer.install(home)
+            self.assertEqual({f.parent.name for f in skills.rglob("SKILL.md")}, PUBLIC)
+            self.assertEqual(note.read_text(), "Original")
+            for path in retired:
+                self.assertFalse((skills / path).exists())
+            for name in previous:
+                self.assertFalse((skills / name / "agents/openai.yaml").exists())
+                self.assertEqual((skills / name / "notes.md").read_text(), "Keep")
+
+    def test_upgrade_leaves_linked_reference_directory_untouched(self):
+        installer = module("installer_linked", ROOT / "scripts/install-local.py")
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            old = home / ".codex/plugins/ios-layout-kit/skills/create-test"
+            old.mkdir(parents=True)
+            external = home / "personal"
+            (external / "performance").mkdir(parents=True)
+            note = external / "performance/workflow.md"
+            note.write_text("Personal")
+            (old / "references").symlink_to(external, target_is_directory=True)
+            installer.install(home)
+            self.assertEqual(note.read_text(), "Personal")
 
     def test_upgrade_removes_retired_profile_and_preserves_local_files(self):
         installer = module("installer_upgrade", ROOT / "scripts/install-local.py")
@@ -469,15 +527,15 @@ class PackageTests(unittest.TestCase):
                 self.assertFalse((old / "agents/openai.yaml").exists())
                 self.assertEqual((old / "local-notes.md").read_text(), "Keep my project notes")
             for family in ("unit", "ui", "snapshot"):
-                self.assertTrue((skills / "create-test" / "references" / f"{family}.md").exists())
-            performance = skills / "create-test/references/performance"
+                self.assertTrue((skills / "test" / "references" / f"{family}.md").exists())
+            performance = skills / "test/references/performance"
             for document in documents:
                 self.assertFalse((old_references / document).exists())
                 self.assertTrue((performance / document).exists())
             self.assertTrue((performance / "workflow.md").exists())
             self.assertEqual((old_references / "local-notes.md").read_text(), "Keep my measurement notes")
-            self.assertTrue((skills / "create-test/SKILL.md").exists())
-            self.assertTrue((skills / "update-test/SKILL.md").exists())
+            self.assertTrue((skills / "test/SKILL.md").exists())
+            self.assertTrue((skills / "test/references/adaptation.md").exists())
 
 
 if __name__ == "__main__":

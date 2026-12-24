@@ -67,10 +67,10 @@ defines; the items below are the extra ones an edit to an existing screen needs.
 
 ## D. Test handoff
 
-- [ ] After implementation/generation, `update-test` received only task-owned production
+- [ ] After implementation/generation, test updates used only task-owned production
       changes and requested family restrictions, independently of test-gate presence.
 - [ ] Existing coverage was mapped to real assertions before adapting it. If tests exist
-      but a changed contract is uncovered, invoking `create-test` was asked once unless
+      but a changed contract is uncovered, consent for new coverage was requested once unless
       already authorized; no new case/parameter/reference was added before consent.
 - [ ] With no maintained tests, the update workflow created no files/configuration or
       temporary harness and reported a no-op. Existing/temporary evidence from implementation

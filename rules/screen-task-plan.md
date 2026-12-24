@@ -1,6 +1,6 @@
 # Plan a screen task by user flow
 
-For every create-screen or update-screen implementation, write a Markdown plan in the
+When creating or changing screens, write a Markdown plan in the
 **application repository before the first implementation edit**. Reuse the task's existing
 plan across screens, skills and review rounds. Otherwise use the project's task-plan location,
 falling back to `docs/plans/<task-id-or-short-slug>.md`. Write in the task's language.
@@ -44,7 +44,7 @@ on it. At the start of **each** stage, check its open questions against the late
 Reuse an answer already given for that flow. If a new material gap appears during
 implementation or review, update the plan at that point.
 
-Before editing the affected behavior, open the client's structured question dialog when
+Only for an unresolved material decision, open the client's structured question dialog when
 available. Otherwise ask directly in chat. Describe the starting screen, action and exact
 point of uncertainty. Give the plausible choices and what the user would see for each.
 For example, if the ticket says “return to the previous screen” and a loader covered the

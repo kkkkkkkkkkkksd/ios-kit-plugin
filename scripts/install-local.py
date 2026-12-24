@@ -68,27 +68,36 @@ def install(home):
         if hashlib.sha256(profile.name.encode()).hexdigest() == RETIRED_PROFILE_NAME_SHA256 and profile.is_file():
             profile.unlink()
     # Remove retired distributed skill files while preserving user-added support files.
-    retired = {"create-unit-test", "create-ui-test", "create-snapshot-test",
-               "check-layout", "ui-layout", "create-performance-test"}
+    retired = {
+        "create-unit-test", "create-ui-test", "create-snapshot-test", "create-performance-test",
+        "check-layout", "ui-layout", "create-docs", "update-docs", "create-test", "update-test",
+        "create-screen", "update-screen", "add-component", "bug-fix", "code-review", "mentor",
+    }
+    performance = ("measurement.md", "evidence.md", "resources.md")
+    support = {
+        "create-performance-test": ["references/" + file for file in performance],
+        "create-screen": ["intake.md"],
+        "mentor": ["references/teaching-methods.md"],
+        "create-test": ["references/unit.md", "references/ui.md", "references/snapshot.md",
+                        *("references/performance/" + file for file in (*performance, "workflow.md"))],
+    }
     for skill in (target / "skills").iterdir():
         name = skill.name
         if name not in retired and hashlib.sha256(name.encode()).hexdigest() != RETIRED_REVIEW_NAME_SHA256:
             continue
         if skill.is_symlink() or not skill.is_dir():
             continue
-        resources = [skill / "SKILL.md", skill / "agents/openai.yaml"]
-        directories = [skill / "agents", skill]
-        if name == "create-performance-test":
-            references = skill / "references"
-            resources.extend(references / file for file in ("measurement.md", "evidence.md", "resources.md"))
-            directories.insert(0, references)
-        for resource in resources:
-            if resource.parent.is_symlink():
+        directories = {skill}
+        for relative in ["SKILL.md", "agents/openai.yaml", *support.get(name, [])]:
+            resource = skill / relative
+            parents = [skill / part for part in Path(relative).parents]
+            if any(parent.is_symlink() for parent in parents):
                 continue
+            directories.update(parents)
             if resource.is_file() or resource.is_symlink():
                 resource.unlink()
-        for directory in directories:
-            if directory.is_dir() and not directory.is_symlink() and not any(directory.iterdir()):
+        for directory in sorted(directories, key=lambda path: len(path.parts), reverse=True):
+            if directory.is_dir() and not any(directory.iterdir()):
                 directory.rmdir()
     catalog.parent.mkdir(parents=True, exist_ok=True)
     if catalog.exists():
@@ -133,7 +142,7 @@ def main():
           " (для нового каталога — Personal Local).")
     print("3. Установите iOS Layout Kit и включите его, если доступен переключатель.")
     print("4. Проверьте определение локальных хуков и подтвердите доверие к ним в приложении.")
-    print("5. Откройте новый локальный чат Codex/Work с вашим iOS-проектом и запустите create-docs.")
+    print("5. Откройте новый локальный чат Codex/Work с вашим iOS-проектом и запустите $docs.")
     print("\nСкрипт подготовил файлы и каталог. Установка в приложении и доверие к хукам "
           "требуют действий выше.")
     return 0

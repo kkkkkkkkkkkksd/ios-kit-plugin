@@ -61,9 +61,9 @@ defines; the items below are the extra ones a new module needs.
 ## E. Test handoff
 
 - [ ] After implementation/generation, actual test presence and applicable existing
-      families were established. With maintained tests, `create-test` received the new
-      screen contracts and user allowlist; unrelated tests/families were not created.
-- [ ] Changed existing/shared contracts went through `update-test` where needed; missing
+      families were established. With maintained tests, new cases covered requested
+      screen contracts within the user allowlist; unrelated tests/families were not created.
+- [ ] Changed existing/shared contracts went through adaptation where needed; missing
       coverage was offered once for creation unless already authorized. Valid evidence
       and earlier scope/approval/decline were reused across nested workflows.
 - [ ] With no maintained tests, maintained creation/update was skipped without setup.

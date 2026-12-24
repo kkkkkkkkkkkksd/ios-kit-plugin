@@ -1,14 +1,14 @@
 {
   "name": "ios-layout-kit",
-  "version": "0.0.3",
-  "description": "Review iOS branches and build interfaces, create scoped functional, snapshot and performance tests, and update coverage from code diffs using project conventions.",
+  "version": "0.0.4",
+  "description": "Document iOS projects, implement and review changes, coach developers, maintain tests and improve shared guidance from feedback.",
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "extensions": {
     "com.openai": {
       "hooks": "./hooks/codex-hooks.json",
       "interface": {
         "displayName": "iOS Layout Kit",
-        "shortDescription": "iOS interfaces and Apple-platform testing workflows"
+        "shortDescription": "iOS development, review, mentoring, tests and docs"
       }
     }
   }

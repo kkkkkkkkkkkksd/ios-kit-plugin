@@ -1,3 +1,0 @@
-interface:
-  display_name: "Update iOS Screen"
-  short_description: "Change or remove iOS screens using project conventions"

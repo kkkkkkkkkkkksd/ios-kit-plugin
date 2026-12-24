@@ -15,29 +15,22 @@ changes, without imposing screen-module rules on test helpers.
 
 ## Workflow scope
 
-The public workflows are [create-test](../skills/create-test/SKILL.md) for new coverage
-and [update-test](../skills/update-test/SKILL.md) for adapting existing coverage to a code
-diff/commit. Unit, UI, snapshot and performance each have their own mechanics and checklists.
-Select [performance measurement](../skills/create-test/references/performance/workflow.md) for
-a concrete cost or resource contract. If a project's testing guide names the former
-`create-performance-test` skill, use `create-test` for the measurement and `update-test`
-for diff-driven updates of existing benchmarks.
+[Test](../skills/test/SKILL.md) handles inspection, execution, new coverage and
+diff adaptation. Use [performance measurement](../skills/test/references/performance/workflow.md)
+for a concrete cost or resource contract.
 
 Carry the user's requested behavior, families and exclusions into nested workflows.
 Explicitly named families form an allowlist: "only snapshot" never authorizes unit/UI
 creation, even when those suites exist or seem useful. Without a named selection,
-`create-test` uses the existing families relevant to the behavior; it may select several,
+new coverage uses the existing families relevant to the behavior; it may select several,
 but does not introduce an absent family or unrelated assertions by default. Additional
 coverage outside scope can be suggested once with a reason, not implemented without consent.
 
-`update-test` checks presence before writes or documentation offers. With no maintained
-tests it makes no files/config/docs changes, starts no temporary verification, does not
-call `create-test` and reports a no-op. When tests exist, map changed contracts to real
-assertions: update covered behavior, run unchanged relevant cases, and ask once whether
-to invoke `create-test` for uncovered behavior. A nearby suite is not proof of coverage;
-adding a case or parameter row for an uncovered contract is creation even in an existing
-file. Explicit user authorization already given for that creation suffices. Continue
-covered work while awaiting an answer; silence or a decline never authorizes creation.
+[Adaptation](../skills/test/references/adaptation.md) checks presence before writes.
+With no maintained tests it reports a no-op. Update only covered behavior. Ask once
+before [adding coverage](../skills/test/references/coverage.md) for an uncovered contract
+unless already authorized. This includes new cases in existing files. Continue covered
+work while awaiting an answer. Silence or a decline leaves gaps open.
 Task-owned tests deliberately created as temporary verification do not establish
 maintained coverage or activate a maintained screen handoff; use their recorded intent.
 
@@ -50,8 +43,8 @@ pre-existing changes or an unconditional request for every family.
 
 | Completed work / project state | Handoff |
 |---|---|
-| New screen, maintained tests exist | Invoke `create-test` for relevant new screen contracts using applicable existing families and the user's allowlist. Run `update-test` for changed existing/shared contracts when needed; reuse newly created coverage instead of asking twice |
-| Existing screen change, maintained tests exist | Invoke `update-test` for the scoped diff. It adapts actual coverage and asks about invoking `create-test` only for gaps not already authorized |
+| New screen, maintained tests exist | Cover new contracts using applicable existing families within the requested scope. Adapt changed shared contracts and reuse new coverage |
+| Existing screen change, maintained tests exist | Adapt existing assertions for the scoped diff. Ask once about unauthorized gaps |
 | No maintained tests | Skip maintained test creation/update and report the absence. Do not bootstrap a family or turn this handoff into a temporary-test run |
 | Presence unresolved | Finish the read-only inventory or report the unresolved fact; do not assume presence/absence or invent a harness |
 
@@ -63,7 +56,7 @@ through nested calls; do not ask about the same coverage again.
 
 Temporary tests required during complex feature development in a project without tests
 remain a separate implementation-time policy below. The end-of-work screen handoff and
-`update-test` do not initiate it, create a maintained suite, or repeat completed checks.
+adaptation do not initiate it, create a maintained suite, or repeat completed checks.
 
 ## Documentation and results
 
@@ -78,8 +71,7 @@ Never append every retry to the entry guide or mistake recorded numbers for a ba
 The `testing` role points to the required project `TESTING.md` entry document. It links
 existing detailed guides and states `PROJECT.TEST_PRESENCE`; read its AI verification
 policy before complex functional development and before committing or opening/updating
-an MR. Older projects without this file remain usable: derive facts and offer the required
-entry document through `create-docs`, without blocking useful implementation on paperwork.
+an MR. Older projects without this file remain usable: derive facts and report relevant gaps per preflight.
 
 Use this targeted preflight instead of the layout preflight for test-only work:
 
@@ -102,7 +94,7 @@ Use this targeted preflight instead of the layout preflight for test-only work:
    test method through the shared helper to the assertion. Reuse the applicable parts;
    if a different host or test level needs an adapter, identify that specific boundary.
 4. Derive missing facts from the current repository and cite the evidence. Missing documents
-   do not block work. Apply the once-per-task documentation offer in
+   do not block work. Apply the gap policy in
    [preflight.md](preflight.md#on-a-gap), without requiring UI bindings or hook configuration.
    A documented absent test family is not missing documentation.
 
@@ -113,7 +105,7 @@ Do not introduce a dependency, new test architecture or broad production redesig
 because it appears in an example. If a material choice remains unresolved by the request,
 policy and code, ask the one question that settles it; continue independent discovery.
 If execution tools are unavailable, preserve useful source work and report unverified setup.
-This setup procedure applies only to authorized creation, never to an `update-test`
+This setup procedure applies only to authorized creation, never to an adaptation
 no-op or an unapproved coverage gap.
 
 ## Temporary tests when the project has no tests
@@ -258,7 +250,7 @@ identify the last successful setup action and the first failed action or asserti
 
 Review [testing-core.md](../checklists/testing-core.md) plus the selected family's checklist.
 Resolve violations introduced by the implementation. Test-only work uses this review, not
-`code-review`; production UI changes also require the applicable layout review. Existing
+task review; production UI changes also require the applicable layout review. Existing
 style hooks skip configured test paths and do not enforce test quality or baseline review.
 
 Finish with `Test checklist: verified` only when applicable acceptance checks ran against

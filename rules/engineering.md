@@ -27,9 +27,7 @@ which you did.
   accessibility, navigation or lifecycle; a view-model test cannot prove those behaviors.
   Do not invent redundant tests for routine reversible edits. Test doubles use existing
   production seams without requiring a protocol or DI container. For test work, follow
-  [testing.md](testing.md): `create-test` selects scoped coverage from applicable existing
-  families; `update-test` adapts existing assertions to the diff and asks about gaps.
-  With no maintained tests, `update-test` creates nothing. The project's
+  [testing.md](testing.md) for scope, coverage gaps and projects without tests. The project's
   specialized testing workflow retains precedence for its documented scope.
   If `PROJECT.TEST_PRESENCE` confirms no maintained tests, complex functional development
   uses the [temporary-test policy](testing.md#temporary-tests-when-the-project-has-no-tests):

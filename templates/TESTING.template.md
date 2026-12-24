@@ -32,15 +32,14 @@ If there are no tests, state that these mechanisms are absent, without inventing
 ## Test workflows and request scope
 
 Follow the project's own testing workflow where present. Otherwise use the kit's
-`create-test` for new coverage and `update-test` for current code diff/commit adaptation.
-For performance, use `create-test` for requested benchmarks and `update-test` to adapt
-existing benchmarks to a code change. Both follow the same measurement and baseline procedures. Unit, UI,
+`test` workflow for new coverage, benchmark measurement and diff adaptation.
+Unit, UI,
 snapshot and performance are separate evidence families. An explicitly requested selection, such
 as only snapshots, limits implementation to that selection; extra families may only be
 suggested. Without a named selection, creation uses existing applicable project families.
 
-`update-test` creates nothing when maintained tests are absent. When tests exist but a
-changed contract lacks coverage, ask whether to run `create-test` before adding cases,
+Adaptation creates nothing when maintained tests are absent. When tests exist but a
+changed contract lacks coverage, ask for permission before adding cases,
 including in an existing file. Already explicit authorization suffices; silence or a
 decline does not. Screen workflows hand off scoped changes under the same conditions.
 
@@ -50,7 +49,7 @@ Use the project's maintained tests when available. Recheck the status when sourc
 configuration contradicts the survey; a missing test family alone does not mean this
 project has no tests.
 The temporary checks below belong to complex feature implementation; they are not
-initiated by an `update-test` no-op or an automatic end-of-work screen handoff.
+initiated by an adaptation no-op or an automatic end-of-work screen handoff.
 
 When the project has no maintained automated tests, AI must create and run temporary
 tests while developing complex functionality. This applies to interacting decisions or

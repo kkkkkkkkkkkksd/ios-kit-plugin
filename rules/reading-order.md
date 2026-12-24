@@ -4,7 +4,7 @@ Neutral rules first — they say how to work. Project documents second — they 
 exists here.
 
 Test-only work follows the targeted reading and preflight in [testing.md](testing.md)
-instead of the screen-role sequence below. Mixed tasks apply each workflow to its part.
+instead of the screen-role sequence below. Non-UI work skips UI-specific rules and roles. Mixed tasks apply each workflow to its part.
 
 | Order | Source | For |
 |-------|--------|-----|
@@ -27,7 +27,7 @@ transition, `data-layer` when loading or sending data, `imports` for a symbol's 
 `testing` for test targets, harnesses, fixtures, isolation and reference-image workflows. One
 file may fill several roles, and a role may be `n/a`.
 
-The `testing` entry is an exception to optional role documents: `create-docs` always
+The `testing` entry is an exception to optional role documents: `docs` always
 provides `TESTING.md`, including the status and AI verification policy for projects without
 tests. Read it before complex functional work and before commits/MRs as well as for test
 tasks. Detailed testing guides can stay in other files linked from this entry document.
@@ -37,16 +37,8 @@ skill invocation. It contains the team's local reminders and adopted instruction
 entries relevant to this task, verify referenced APIs and preserve manual content. An
 unmigrated call site does not revoke a policy. Report real conflicts instead of silently
 choosing one. For older projects without this role, continue using existing instructions
-and offer its creation through `create-docs`; do not infer missing vendor requirements.
-
-## When a role has no document
-
-Do not stop at the missing document, and do not substitute another project's answer.
-Derive the fact from the code by the procedure in `conventions.md` — nearest sibling first,
-then count the candidates and take the dominant one — and state in your summary which fact
-you derived and how you established it. Then offer `create-docs`, so the fact is written
-down once instead of re-derived on every task
-([preflight.md](preflight.md)).
+and verify local decisions against source. Handle missing facts through
+[preflight](preflight.md#on-a-gap).
 
 ## Project rules and project skills
 
