@@ -141,6 +141,56 @@ Only the even-count constraint belongs to this feature. A later shared upper bou
 now applies here too. If this feature explicitly allows zero, the positive-count
 rule would reject valid input and cannot be reused as a whole.
 
+### Forwarding a failure
+
+When the caller only needs to report an error, trace what the shared handler actually
+does with each reachable error type. A local fallback can turn an unclassified failure
+into a diagnosis the operation never made.
+
+```swift
+// Before
+func handle(_ error: Error) {
+    let failure = error as? ServiceError ?? ServiceError.invalidResponse
+    report(failure)
+}
+
+// After
+func handle(_ error: Error) {
+    report(error)
+}
+```
+
+Forwarding preserves the original type for the handler. Check the visible result for
+an unfamiliar error too. If the handler skips it and the contract requires feedback,
+use the established mapping for that case or flag the missing policy.
+
+### Checking a batch twice
+
+Before carrying a second list of identifiers into recovery, identify an item it
+should exclude. If the operation requires every item to be ready and recovery covers
+the whole current batch, filtering by the original identifiers adds a second selection
+rule that can silently skip work.
+
+```swift
+// Before
+func retry(_ items: [Item], sentIDs: [Int]) {
+    for item in items where sentIDs.contains(item.id) {
+        restart(item)
+    }
+}
+
+// After
+func retry(_ items: [Item]) {
+    for item in items {
+        restart(item)
+    }
+}
+```
+
+The second version has one source of membership. Check for changes during suspension,
+including late callbacks. If recovery applies only to the submitted subset, preserve
+its identity even when the controls were disabled.
+
 ### When a dependency already handles part of the flow
 
 Trace one working consumer and the connected dependency's entry point. Identify which

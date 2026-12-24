@@ -117,27 +117,8 @@ Format: **Do not X** -> do this instead -> why, only where the mechanism is not 
   "tabs", a token that cannot express a fill reads as "close enough". Only the source settles it,
   and a rejection without a line from it is a guess that produces a duplicate.
 - **C21** `[project-bound]` **Do not wrap a shared component to change a colour or a size.** ->
-  Add or use a variant of `PROJECT.STYLE_TOKEN_TYPE`. When designing a component with
-  presets, group visual choices that callers would otherwise have to reconstruct.
-  If the same appearance supports both default and caller-defined actions, keep that
-  choice separate from the style.
-
-  ```swift
-  // Before
-  Row(title: title, weight: .regular, accent: .strong, alignment: .leading)
-      .onSelect { id in send(.selected(id)) }
-
-  // After
-  Row(
-      style: .caption,
-      title: title,
-      selection: .custom { id in send(.selected(id)) }
-  )
-  ```
-
-  Here the preset supplies the same three values. Omitting `selection` preserves the
-  inherited action, while the custom handler forwards the event to the caller. A single
-  supported behavior needs no mode selector.
+  Add or use a variant of `PROJECT.STYLE_TOKEN_TYPE`. For a component with related inputs,
+  see the [call-site preference](../skills/task/references/component.md#review-the-call-site).
 - **C22** `[invariant]` **Do not write a raw colour value outside `PROJECT.TOKENS_DIR`** — hex,
   channel initialiser, named system colour, or a constructor listed in
   `PROJECT.RAW_COLOR_CTORS`. -> Use `PROJECT.COLOR_ENTRY`; where the project declares no such

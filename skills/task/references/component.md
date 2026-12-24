@@ -39,3 +39,61 @@ evidence. Only a new view type needs the full construction steps.
 
 Include [component checks](../../../checklists/add-component.md) and the reuse evidence
 in the parent task's verification. Check affected consumers of shared views.
+
+## Review the call site
+
+**Preference.** When a screen assembles a recognizable control from formatting,
+styling and interaction code, consider a component that owns that combination.
+Compare a real caller before and after extraction. Keep a short one-off expression
+inline if the wrapper would only forward arguments.
+
+When callers reconstruct the same appearance, a named preset groups those choices.
+If the same component supports both inherited and custom actions, keep that behavior
+independent of its style.
+
+```swift
+// Before
+Row(title: title, weight: .regular, accent: .strong, alignment: .leading)
+    .onSelect { id in send(.selected(id)) }
+
+// After
+Row(
+    style: .caption,
+    title: title,
+    selection: .custom { id in send(.selected(id)) }
+)
+```
+
+Here the preset supplies the same three values. Omitting `selection` preserves the
+inherited action. The component forwards custom selections to the caller, which still
+owns navigation. A single supported action needs no mode selector.
+
+Inside the component, a long local construction can obscure the one choice that
+changes between branches. Consider naming the shared content separately.
+
+```swift
+// Before
+var body: Row {
+    let content = Row(style: style, title: title)
+    switch selection {
+    case .inherited: return content
+    case .custom(let action): return content.onSelect(action)
+    }
+}
+
+// After
+var body: Row {
+    switch selection {
+    case .inherited: return content
+    case .custom(let action): return content.onSelect(action)
+    }
+}
+
+private var content: Row {
+    Row(style: style, title: title)
+}
+```
+
+The example abbreviates construction to show the split. Both branches use the same
+appearance. Keep a short local value when that reads more clearly or when computing
+it once matters.

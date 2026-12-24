@@ -51,10 +51,24 @@ Keep project-specific conventions in the project and suggest `docs` for those ch
 
 ## Decide what to change
 
-For each correction, identify the decision a different developer could make differently
-next time. Check whether the original requirement changed. Try the candidate on a
-second, different feature and give a case where it should *not* apply. Look for an
-existing owner in the [engineering rules](../../rules/engineering.md), [anti-pattern catalog](../../rules/anti-patterns.md), task checklists and the skill that made the decision (for example [screen changes](../task/references/changes.md) or [debugging](../task/references/debugging.md)). Inspect
+For each candidate, reconstruct the original goal, the choice the assistant made,
+the developer's feedback and the retained implementation. Identify who chose the
+original approach even when someone else wrote the patch. A question asking for
+a rationale alone leaves the decision open.
+
+- **Changed goal.** If the developer changes the required behavior, design or scope,
+  judge the earlier version against the requirement in force at the time. Keep that
+  change in the private ledger. Apply the same exclusion to independent developer
+  edits and uncertain attributions.
+- **Implementation feedback.** When the developer improves how the assistant met
+  the same goal, follow the iterations through the final code. A developer can
+  supply the replacement code. Compare the original and final call sites as well
+  as the implementation. Identify what became simpler and what stayed unchanged.
+
+Split mixed requests by decision. Apply the same test to examples and earlier findings.
+Treat a supported code-style lesson as a contextual preference. State when it helps,
+test it on a second feature and name a simpler case where it would add ceremony.
+Look for an existing owner in the [engineering rules](../../rules/engineering.md), [anti-pattern catalog](../../rules/anti-patterns.md), task checklists and the skill that made the decision (for example [screen changes](../task/references/changes.md) or [debugging](../task/references/debugging.md)). Inspect
 both the text and the route by which the relevant skill loads it. Attribute actual skill
 execution only to observed invocations or resource reads. A correct rule can be present
 yet unused, or simply inapplicable.
