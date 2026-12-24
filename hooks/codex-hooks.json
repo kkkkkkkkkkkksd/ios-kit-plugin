@@ -9,6 +9,17 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "^startup$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${PLUGIN_ROOT}/hooks/check-updates.py\"",
+            "async": true,
+            "timeout": 12
+          }
+        ]
       }
     ],
     "PostToolUse": [

@@ -1,7 +1,7 @@
 {
   "name": "ios-layout-kit",
   "displayName": "iOS Layout Kit",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Document iOS projects, implement and review changes, coach developers, maintain tests and improve shared guidance from feedback.",
   "hooks": "./hooks/hooks.json"
 }

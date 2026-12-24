@@ -2,9 +2,14 @@
 name: improve
 description: >
   Review code iterations and developer feedback in the current conversation to
-  improve shared plugin guidance. Use for “improve plugin” or «разбери диалог
-  и улучши правила плагина».
+  improve shared plugin guidance («разбери диалог и улучши правила плагина»).
+  Also handle explicit Codex requests to install a published iOS Layout Kit
+  update («обнови плагин iOS Layout Kit»).
 ---
+
+For an installed plugin update, use only [release installation](releases.md).
+A notification alone never authorizes installation. Requests to improve the kit's
+rules or develop a new version are separate from installing a published release.
 
 # Improve the plugin from a development conversation
 
