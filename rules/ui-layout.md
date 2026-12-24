@@ -13,6 +13,14 @@ project's answer: a role may collapse into a neighbour, and a role may be absent
 | Hosts | placing the rendering role on screen, bar configuration, system presentations | perform app navigation itself (-> B10) |
 | Navigates | transitions and child-flow lifecycle | be constructed or reached from inside a screen (-> D32) |
 
+When a screen's input or lifecycle event starts or ends work owned by a service,
+inject that service into the deciding role (usually the view model) and call its
+methods there. The assembly wires the dependency. If the concrete type is outside
+the screen's module, use a shared module or an interface accessible to the screen.
+Keep navigation and presentation callbacks in the coordinator. During review,
+trace the input to the service call and check for a flag or callback that makes
+the assembly or coordinator choose the service operation on the screen's behalf.
+
 ## Shapes
 
 `PROJECT.SCREEN_SHAPES` lists the shapes this project allows and the criterion selecting
@@ -40,6 +48,16 @@ renders -> `PROJECT.INPUT_ENTRY` -> decides -> `PROJECT.OUTPUT_CHANNEL` -> hosts
 - Screen input parameters travel as an explicit value type, supplied by whoever owns the
   transition (-> D33).
 
+### Action availability and navigation
+
+When an action depends on the selected item, expose its availability in the current
+screen's state. If the view model emits a destination config, validate the current
+selection and build the config in the action handler. Take the identifier and required
+fields from the same item. Apply the same eligibility criteria to the control and the
+handler. To avoid duplication, share the predicate or source values. Keep destination
+construction out of props getters. An existing contract that supplies a prepared route
+can still pass it through (D33, E86).
+
 ## State
 
 Loading, empty, error and content are explicit, expressed through `PROJECT.PAGE_STATE` and
@@ -64,7 +82,21 @@ owns them, the presented screen's parts still come from `PROJECT.DI_REGISTRY` an
 `PROJECT.DI_ACCESSOR` — a modal is not licence to build another screen's deciding role
 inline (-> B15, D32).
 
+When a caller can open another screen on completion, identify the event that
+confirms the modal has closed. Trace both a programmatic close and an interactive
+dismissal if supported. Deliver the result once, when the presenter is ready for
+the caller's next transition. If both paths report the same completed dismissal,
+finish there. Check that covering the screen or cancelling a gesture leaves the
+flow active. An operation whose caller needs its result while the screen is still
+open keeps its own completion timing.
+
 ## Layout
+
+Start with the content in reading order. Check what its host and parent already provide
+for sizing, alignment and background. For each additional container or modifier, identify
+the visible difference it makes in a supported state or size. A width limit on a wide
+display and centering that column can be separate responsibilities. Use measurement when
+a layout decision consumes the measured value. For content that can overflow, apply C58.
 
 - Respect safe areas and the keyboard — the ban list covers size classes, scrolling and text
   settings (C58), not these two.

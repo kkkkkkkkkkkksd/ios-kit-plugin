@@ -26,6 +26,12 @@ defines; the items below are the extra ones an edit to an existing screen needs.
       `run / not run because`; a reading-only confirmation is reported as not run.
 - [ ] New states go through `PROJECT.PAGE_STATE`, not new flags in the rendering role; new
       failure paths through `PROJECT.ERROR_ENTRY` (B14, B16).
+- [ ] If failure handling changed after a loading state was set, follow every terminal
+      result the loader can return, including failure without an error payload when its
+      contract permits it. Identify who replaces the loading state and whether the
+      previous retry action is still reachable. For initial load and refresh, where
+      applicable, check the sequence of published states for unintended flashes of
+      empty or stale content and for cleanup that overwrites an error (E50).
 - [ ] No channel added beyond the set this shape legitimately has (B11).
 - [ ] Intermediate loading/cache events and return from the new action do not remove and
       reinsert ready content unintentionally; no additional appearance-triggered request
@@ -42,6 +48,9 @@ defines; the items below are the extra ones an edit to an existing screen needs.
 - [ ] If a transition was added: every `PROJECT.NAV_WIRING` point landed plus the case that
       triggers it, each link confirmed by reading it; child-flow attach and detach balanced where
       the project uses child flows at screen level — `held / absent` (D34).
+- [ ] If behavior depends on a screen being visible, exercise leaving it on its stack
+      and returning, as well as closing it. When a presented child belongs to the same
+      flow, verify whether the exception should continue while that child is visible.
 - [ ] When an existing screen gains an entry point, compare the original and new routes.
       Follow user actions and automatic transitions (including completion) whose behavior
       depends on the entry point. Check which can occur, which destinations the requirements

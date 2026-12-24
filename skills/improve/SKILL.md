@@ -56,8 +56,57 @@ Write the smallest useful change in the source checkout. A missing decision belo
 in its owning rule or skill. A missed verification belongs in the relevant checklist.
 A repeated identifiable failure can warrant a tiered entry in the existing anti-pattern
 catalog. Link to the owner when another workflow needs it. If the guidance already
-works, record the match without editing it. Leave product choices, concrete values,
-private identifiers and raw transcripts out of distributed resources.
+covers the decision and illustrates it where needed, record the match without
+editing it. Leave product choices, concrete values, private identifiers and raw
+transcripts out of distributed resources.
+
+During an ongoing conversation, apply supported improvements as a working-tree diff in
+the source checkout. Keep open questions in the private ledger for the next pass.
+If the developer asks only to collect evidence, stop at the ledger.
+
+## Illustrate implementation corrections
+
+For each reusable lesson, ask what a developer could still implement incorrectly
+after reading the rule. When the answer depends on how the code works or is
+structured, add one short **Before / After** example beside the owning guidance.
+This also applies when an existing rule left that choice unclear. Reuse or refine
+an equivalent example. A needless variable rename, formatting change or simple
+scope restriction needs only a written rule.
+
+1. Trace both versions to the failed or rejected implementation and the solution
+   actually retained. Keep their revision references in the private ledger. If
+   either side is unclear, record the gap and skip the example.
+2. State the triggering condition and consequence. Show the same operation twice
+   in minimal Swift using only the standard library. Use neutral names and strip
+   unrelated edits, project types, frameworks and dependencies. Preserve the
+   cause, the final design and the coding style that resolved the issue. If the
+   mechanism cannot survive that simplification, keep only the supported prose.
+3. Explain why the final version works and where the choice applies. Keep the
+   example illustrative within the rule's tier. A project's preferred syntax or
+   architecture stays local.
+
+For example, [E50](../../rules/anti-patterns.md) covers a loader whose single
+state must keep showing content after success. Both versions use the same
+nonthrowing fetch.
+
+```swift
+// Before
+func load() async {
+    state = .loading
+    defer { state = .idle }
+    state = .content(await fetch())
+}
+
+// After
+func load() async {
+    state = .loading
+    state = .content(await fetch())
+}
+```
+
+The deferred write erased the result on return. Transitioning directly to content
+ends loading and keeps the result visible. An independent busy flag can still use
+`defer` when every exit should clear it.
 
 ## Verify the result
 

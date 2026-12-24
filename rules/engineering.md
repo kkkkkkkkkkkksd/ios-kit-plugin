@@ -12,7 +12,10 @@ which you did.
   repeat — the second if the logic is correctness-critical. Never across a module boundary
   to remove a few lines.
 - **Scope.** Implement what was asked: no extra states, flags, parameters or future-proof
-  hooks. Needs a refactor first? Describe it and ask (E43).
+  hooks. In a staged change, check who calls each new public operation in the current
+  step. An API explicitly requested as this step's deliverable can precede integration.
+  If only a preview or test calls a method intended for a later step, introduce it with
+  the production caller that needs it. Needs a refactor first? Describe it and ask (E43).
 - **Responsibility.** One file, one type, except as `PROJECT.SAME_FILE_TYPES` allows. A type
   doing two of *renders / decides / navigates / loads* gets split.
 - **Local convention.** Any "how is this done here" is answered by proximity and by
@@ -48,6 +51,10 @@ which you did.
   both; a step needing its own vocabulary becomes its own function.
 - **Exhaustive over sequential.** Where a decision turns on one value, handle that value
   exhaustively in one place rather than as a chain of conditions on it (-> E48, E68).
+- **Choose the branch from the contract.** Start with the value the caller needs and
+  identify what already distinguishes that outcome. Before adding another condition,
+  hold that value fixed and ask what should change if only the condition changes.
+  Keep the condition when it changes the required behavior or enforces an independent constraint.
 - **Configuration fixed for the object's lifetime.** Pass it at initialization and store it
   immutably. A named `Bool` fits a single on/off option when its meaning is clear at the call
   site. Use an enum when naming the modes clarifies the contract (E69).
@@ -80,6 +87,17 @@ ownership, cache/error policy and preparation already performed by each caller (
   explicit user action can have different consequences. Check the existing handler before
   broadening it. A new condition should make its exceptional case recognizable at the call
   site and leave existing cases on their established paths.
+- **Trace the cost of a failed check.** If a catch-all can revoke access or delete
+  local data, follow its observers through the next launch. Distinguish an explicit
+  rejection from a missing answer. Compare an early transport failure with the caller
+  timing out, including late results. If the contract leaves access, data retention
+  or retry behavior open, surface those consequences before choosing a fallback.
+- **Preserve what callers learn from a failure.** When moving a shared side effect to
+  one owner, trace what the initiating caller receives and what it does next. Suppress
+  duplicate presentation at the shared presentation entry when callers still need the
+  failure. If an operation has already succeeded, check whether a failed follow-up
+  changes that result or only prevents a refresh. Preserve the established completion
+  timing and retry behavior unless the follow-up is required for success.
 - **Trace the return before adding navigation plumbing.** Identify what remains underneath
   the presented screen, who owns dismissal and where each action ends. Use existing route
   events when they express those outcomes. For a new callback, flag or subscription, name
@@ -102,6 +120,28 @@ ownership, cache/error policy and preparation already performed by each caller (
   its references through interfaces, implementation, routing/contexts and DI. Remove only
   hand-written plumbing with no remaining consumer; keep shared operations that still
   serve another flow. Generated contracts follow A6, not manual dead-code deletion.
+
+### When a feature narrows a shared check
+
+If the shared rule still applies in full, copying it into a stricter check lets the
+two drift. Check the original callers and compare boundary cases before replacing it.
+For example, suppose `isValidCount` already requires a positive count.
+
+```swift
+// Before
+func acceptsPairs(_ count: Int) -> Bool {
+    count.isMultiple(of: 2) && count > 0
+}
+
+// After
+func acceptsPairs(_ count: Int) -> Bool {
+    count.isMultiple(of: 2) && isValidCount(count)
+}
+```
+
+Only the even-count constraint belongs to this feature. A later shared upper bound
+now applies here too. If this feature explicitly allows zero, the positive-count
+rule would reject valid input and cannot be reused as a whole.
 
 ### When a dependency already handles part of the flow
 

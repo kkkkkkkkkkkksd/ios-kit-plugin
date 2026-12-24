@@ -93,6 +93,10 @@ rendering stale data is rarely a view bug. If the cause is outside this reposito
 component shared with other consumers (`PROJECT.SHARED_LIB_SOURCES`) — do not patch it
 locally: name the consumers, fix it at the source, raise the pin here, and say so.
 
+For a control that opens another screen, trace
+[action availability and navigation](../../rules/ui-layout.md#action-availability-and-navigation)
+before moving logic between screen state and the action handler.
+
 If the cause sits in non-view code, the fix follows the `data-layer` role of
 `PROJECT.DOC_MAP`; the ban list applies the same way, but the styling entries do not.
 

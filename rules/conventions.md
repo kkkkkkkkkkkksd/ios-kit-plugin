@@ -52,7 +52,10 @@ the project has no such mechanism, **the rule does not apply** — it is not a g
 Read the mapped code-style role first when available. Follow its links to the owning policy or nearby exemplar. Reuse current evidence; establish missing or stale patterns as follows.
 
 1. **Read the neighbourhood first.** The nearest existing screen, component or service of
-   the same kind, end to end. It answers most questions the docs never will.
+   the same kind, end to end. For a screen, follow one input into its first visible state
+   and one user action back to the caller. Compare who prepares the values, who observes
+   them, and where each layer connects or translates events. Use that evidence when
+   choosing the new screen's interfaces and setup.
 2. **Count occurrences before you decide.** `grep -rc` the two candidate spellings and use
    the dominant one. A pattern present in 3 files out of 30 is not the convention; it is
    either legacy or an experiment.
@@ -61,6 +64,25 @@ Read the mapped code-style role first when available. Follow its links to the ow
    from legacy usage; apply it to the new change after verifying its API and scope.
 4. **Ask when it is genuinely ambiguous** — two candidate mechanisms with comparable usage
    and no nearby precedent. One short question beats a confident wrong choice.
+
+Compare declarations with the same role. A call with no arguments can hide a factory
+with defaulted inputs. Counting that factory as a fixed preset can give equivalent
+presets inconsistent call sites. Where fixed presets are properties, match their shape.
+
+```swift
+// Before
+extension Spacing {
+    static func compact() -> Self { Self(gap: 4) }
+}
+
+// After
+extension Spacing {
+    static var compact: Self { Self(gap: 4) }
+}
+```
+
+The property keeps the same value and reads like its peers. Keep a factory when callers
+can vary the input or the project's fixed presets already use functions.
 
 ## When the project is mid-migration
 

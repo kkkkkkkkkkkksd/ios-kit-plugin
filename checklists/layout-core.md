@@ -89,6 +89,9 @@ do not list every unaffected item or repeat a check already supported by current
 - [ ] Changed display projections carry prepared fields/action inputs rather than source
       resolution; source/config variants correspond to a real consumer difference (E86, D33).
       Intermediate events preserve or invalidate ready data according to policy (E87).
+- [ ] For [actions that open another screen](../rules/ui-layout.md#action-availability-and-navigation),
+      compare the availability check with the handler after a selection change or missing
+      input. Verify who builds the destination config and which item supplies each field.
 - [ ] The hosting role does the base setup the project requires of it — style-layer background,
       bar behaviour via `PROJECT.NAV_MARKERS`, embedding — read off the nearest sibling of the
       same shape: quote it as `file:line` and list the setup calls taken from it (C29, D36).
@@ -165,6 +168,10 @@ do not list every unaffected item or repeat a check already supported by current
       flow. Custom actions have accessible labels/roles/activation and correct disabled,
       selected and pressed behavior; hit regions checked, normally at least 44×44 pt for iOS
       custom actions, without overlap (C55, C56, C59, C85).
+- [ ] For an actionable row with inline links, activating the row outside the links fires
+      its action once. Each link, including a wrapped continuation, opens its own target
+      without firing the row action. For positional mappings, check that a missing target
+      cannot redirect a later link to the wrong destination.
 - [ ] Large text/long copy, supported appearances, Increase Contrast, essential states without
       color alone, directional layout and Reduce Motion checked where affected (C54-C58, C85,
       E61). Device/simulator/Accessibility Inspector results are `run / not run because`;

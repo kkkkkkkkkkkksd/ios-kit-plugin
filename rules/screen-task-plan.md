@@ -34,6 +34,10 @@ decision. Code shows current behavior. A mockup can establish which controls app
 Follow the handler to find what starts a request or where dismissing the screen leads.
 Distinguish constructing a service from calling the method that actually performs I/O.
 
+When a flow includes an initial load, a pending action or a refresh, compare what
+stays visible and which controls remain usable at each stage. A loading indicator
+alone does not settle whether the user can still interact with the content.
+
 During planning, put any conflicting requirements, missing reachable outcome or flaw in the
 specified flow beside the affected stage. Record the decision needed and which work depends
 on it. At the start of **each** stage, check its open questions against the latest decisions.

@@ -21,7 +21,10 @@ view code, say that instead of ticking it.
 ## B. Scope
 
 - [ ] The diff contains only what the cause requires (E43).
-- [ ] Nothing renamed, moved, extracted, or converted to a newer convention on the way past.
+- [ ] No incidental renames, moves, extractions or migrations. When the fix requires
+      moving a member, compare its old and new declarations. Keep its name if it still
+      describes the same role and fits the destination. Check that existing callers get
+      the same result for the same input unless the fix requires a change (E43, E88).
 - [ ] A missing state or case was added through `PROJECT.PAGE_STATE` / `PROJECT.ERROR_ENTRY`,
       not an ad-hoc flag.
 - [ ] Where the correct fix needed a refactor, the refactor was described and asked, not done.
@@ -30,6 +33,10 @@ view code, say that instead of ticking it.
 
 - [ ] The reproduction steps were re-run and the result stated — or reported as not run, with
       the reason.
+- [ ] If the fix changes which callers share an object, trace when each affected caller
+      first obtains it. For a runtime comparison, exercise the entry points that create
+      those callers and compare object identities within the same process. Name the
+      callers actually observed on each revision.
 - [ ] Cheaper verification the project offers was run: tests, `PROJECT.LINT_CMD`, the
       relevant `PROJECT.EXTRA_CI_GATES` — each reported as run with its result, or not run
       with its reason.

@@ -117,7 +117,27 @@ Format: **Do not X** -> do this instead -> why, only where the mechanism is not 
   "tabs", a token that cannot express a fill reads as "close enough". Only the source settles it,
   and a rejection without a line from it is a guess that produces a duplicate.
 - **C21** `[project-bound]` **Do not wrap a shared component to change a colour or a size.** ->
-  Add or use a variant of `PROJECT.STYLE_TOKEN_TYPE`.
+  Add or use a variant of `PROJECT.STYLE_TOKEN_TYPE`. When designing a component with
+  presets, group visual choices that callers would otherwise have to reconstruct.
+  If the same appearance supports both default and caller-defined actions, keep that
+  choice separate from the style.
+
+  ```swift
+  // Before
+  Row(title: title, weight: .regular, accent: .strong, alignment: .leading)
+      .onSelect { id in send(.selected(id)) }
+
+  // After
+  Row(
+      style: .caption,
+      title: title,
+      selection: .custom { id in send(.selected(id)) }
+  )
+  ```
+
+  Here the preset supplies the same three values. Omitting `selection` preserves the
+  inherited action, while the custom handler forwards the event to the caller. A single
+  supported behavior needs no mode selector.
 - **C22** `[invariant]` **Do not write a raw colour value outside `PROJECT.TOKENS_DIR`** — hex,
   channel initialiser, named system colour, or a constructor listed in
   `PROJECT.RAW_COLOR_CTORS`. -> Use `PROJECT.COLOR_ENTRY`; where the project declares no such
@@ -164,9 +184,9 @@ Format: **Do not X** -> do this instead -> why, only where the mechanism is not 
   right-to-left locale ships today; it does not license left and right where it does not. Existing
   left/right code the task does not touch is reported, never converted on the way past (E43).
 - **C58** `[invariant]` **Do not assume a single size class, one orientation, or a fixed screen
-  height.** -> Let content reflow and scroll with persistent actions still reachable, and put
-  the layout past the longest copy and both the smallest and the largest text setting in the
-  same pass.
+  height.** -> Check the longest supported copy and the smallest and largest supported text
+  settings in the available space. Keep actions reachable. Use scrolling or another
+  adaptation when content can overflow after reflow and flexible spacing.
 - **C59** `[invariant]` **Do not give an interactive element only its idle state.** -> Carry the
   disabled and pressed states too — as variants of `PROJECT.STYLE_TOKEN_TYPE` where the project
   expresses them there — and make a repeat tap during an in-flight action a no-op -> why:
@@ -279,8 +299,11 @@ Format: **Do not X** -> do this instead -> why, only where the mechanism is not 
 - **E49** `[invariant]` **Do not hop to the main queue with a legacy dispatch call in new
   code.** -> Use structured concurrency and `PROJECT.MAIN_HOP`; where the project names no hop,
   use the form the nearest async neighbour uses.
-- **E50** `[invariant]` **Do not clear a loading flag on one exit path.** -> Clear it in a
-  deferred block covering every exit, cancellation included.
+- **E50** `[invariant]` **Do not leave a screen loading or erase its next state during
+  cleanup.** -> Account for success, failure and cancellation. Use `defer` when every
+  exit owns the same cleanup, such as clearing an independent busy flag. For mutually
+  exclusive page states, move directly to the intended state. If another operation
+  takes over loading, let that owner end it (E51).
 - **E51** `[invariant]` **Do not leave a long-running task alive when its owner is torn down.**
   -> Tie cancellation to the actual owner/lifecycle; use deinitialization only when it can
   really occur. A task retaining its owner can prevent `deinit`, so cancellation there alone
